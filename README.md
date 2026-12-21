@@ -31,6 +31,21 @@
 $ npm install
 ```
 
+## MongoDB
+
+The backend connects to the local MongoDB server at
+`mongodb://127.0.0.1:27017/supplylink` by default. To use a different MongoDB
+instance, set `MONGODB_URI` in `.env` (see [.env.example](./.env.example)).
+
+Start the backend with `npm run start:dev`, then connect MongoDB Compass to
+`mongodb://127.0.0.1:27017`. MongoDB creates the `supplylink` database when the
+backend first writes a document; opening a connection alone does not create it.
+
+User registration saves a SupplyLink marketplace profile with contact and
+business details, a buyer/supplier account type, a default profile image, and
+verification state. Register with `POST /api/v1/users/register`; the `role` is
+assigned by the server and is not accepted from the request body.
+
 ## Compile and run the project
 
 ```bash
